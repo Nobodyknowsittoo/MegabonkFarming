@@ -5,6 +5,13 @@ import time
 # home start button Point(x=3850, y=620)
 # confirm button for character and map Point(x=4650, y=1130)
 
+'''
+Point(x=4980, y=21)
+RGB(red=0, green=255, blue=0)
+RGB(red=0, green=0, blue=0)
+Point(x=3814, y=239)
+RGB(red=206, green=206, blue=206)'''
+
 characters = {
     "Fox" : (2780, 360),
     "Sir Oofie" : (2980, 360),
@@ -100,10 +107,29 @@ def clickCharacter(whatCharacter):
             pyautogui.click()
 
 def isUpgradeOpen(): # need to add logic for "pixel scanner"?
-    return
+    global running
+    running = True
+
+    if pyautogui.pixel(4980, 21) == (0, 255, 0) or (255, 0, 0):
+        pyautogui.press('enter')
 
 def onDeathScreen(): # another "pixel scanner"?
-    return
+    global whatCharacter
+    global whatMap
+    global whatTier
+    global running
+    running = True
+
+    if pyautogui.pixel(3814, 239) == (206, 206, 206):
+        pyautogui.press('enter')
+        pyautogui.press('enter')
+
+        pyautogui.moveTo(3850, 620)
+        pyautogui.click()
+
+        clickCharacter()
+        clickMap()
+        clickTier()
 
 def afkCycle():
 
@@ -111,6 +137,13 @@ def afkCycle():
     global whatMap
     global whatTier
     global running
+
+    running = True
+
+    while running == True:
+        isUpgradeOpen()
+        onDeathScreen()
+
 
 def startProgram():
 
@@ -138,9 +171,7 @@ def startProgram():
     pyautogui.moveTo(3850, 620)
     pyautogui.click()
 
-    clickCharacter(whatCharacter)
-    clickMap(whatMap)
-    clickTier(whatTier)
+    afkCycle()
 
 def stopProgram():
     
